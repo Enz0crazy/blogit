@@ -27,9 +27,9 @@ body {
   background: var(--paper);
   color: var(--ink);
   font: 1rem/1.75 ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
-  max-width: 46rem;
-  padding: 0 clamp(1rem, 5vw, 2rem);
-  margin: auto;
+  width: 100%;
+  margin: 0;
+  padding: 0 clamp(1rem, 3vw, 2rem);
   min-height: 100vh;
   min-height: 100svh;
   display: flex;
@@ -113,7 +113,10 @@ input::placeholder { color: var(--muted); opacity: 1; }
 h2:target { text-decoration: underline; text-underline-offset: .25em; }
 .back { display: inline-block; margin-bottom: 1.8rem; }
 article h1 { margin-bottom: .75rem; }
-.prose { margin-top: 2.5rem; }
+.prose {
+  margin-top: 2.5rem;
+  max-width: 78ch;
+}
 img { max-width: 100%; height: auto; }
 table, pre, mjx-container[display] { display: block; overflow-x: auto; max-width: 100%; }
 table { border-collapse: collapse; }
