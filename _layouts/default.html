@@ -16,7 +16,7 @@
   {% if page.image %}<meta property="og:image" content="{{ page.image | absolute_url | escape }}">{% endif %}
   <meta name="twitter:card" content="{% if page.image %}summary_large_image{% else %}summary{% endif %}">
   <script src="{{ '/assets/theme.js' | relative_url }}"></script>
-  <link rel="stylesheet" href="{{ '/assets/style.css' | relative_url }}">
+  <link rel="stylesheet" href="{{ '/assets/style.css' | relative_url }}?v=2">
   {% if page.math %}<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-chtml.js"></script>{% endif %}
   <link rel="icon" type="image/svg+xml" href="{{ '/assets/favicon.svg' | relative_url }}">
   {% if page.layout == 'post' %}<link rel="stylesheet" href="{{ '/assets/post-font.css' | relative_url }}">{% endif %}
