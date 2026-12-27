@@ -142,3 +142,26 @@ footer a:last-child { margin-left: auto; text-decoration: underline; }
   header nav, footer, .topics { font-size: .75rem; }
   footer { gap: .5rem; }
 }
+
+/* Footer contact icons */
+footer > a[aria-label], footer > span[aria-label] {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 36px;
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  line-height: 0;
+}
+footer > [aria-label] svg {
+  display: block;
+  width: 20px;
+  height: 20px;
+  flex: none;
+}
+footer > [aria-label="GitHub"] svg,
+footer > [aria-label="X"] svg {
+  width: 18px;
+  height: 18px;
+}
