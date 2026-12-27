@@ -1,0 +1,9 @@
+---
+layout: default
+---
+<a class="back" href="{{ '/archive/' | relative_url }}">← All Posts</a>
+<article>
+  <h1>{{ page.title | escape }}</h1>
+  {% include meta.html post=page %}
+  <div class="prose">{{ content }}</div>
+</article>

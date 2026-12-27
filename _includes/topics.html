@@ -1,0 +1,5 @@
+{% assign topics = site.topics %}
+{% for pair in site.tags %}
+  {% assign topics = topics | push: pair[0] %}
+{% endfor %}
+{% assign topics = topics | uniq %}

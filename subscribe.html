@@ -1,0 +1,15 @@
+---
+layout: page
+title: Subscribe
+permalink: /subscribe/
+---
+{% assign signup = site.newsletter.signup | slice: 0, 8 %}
+{% assign unsubscribe = site.newsletter.unsubscribe | slice: 0, 8 %}
+{% if signup == 'https://' and unsubscribe == 'https://' %}
+<p>Get an email when a new post goes live.</p>
+<p><a href="{{ site.newsletter.signup | escape }}">Subscribe by email ↗</a></p>
+<p>Already subscribed? <a href="{{ site.newsletter.unsubscribe | escape }}">Unsubscribe ↗</a></p>
+{% else %}
+<p>Email updates aren’t available yet.</p>
+<p><a href="{{ '/archive/' | relative_url }}">Browse all posts →</a></p>
+{% endif %}

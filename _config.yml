@@ -1,0 +1,27 @@
+title: blogit
+description: "I'm VB. I write about things I build, learn, and think about."
+url: ""
+baseurl: ""
+permalink: /posts/:year/:month/:day/:title/
+plugins: [jekyll-paginate]
+paginate: 8
+paginate_path: "/page/:num/"
+highlighter: rouge
+defaults:
+  - scope:
+      path: ""
+      type: posts
+    values:
+      layout: post
+
+topics: [Personal, Research, Development]
+# Public values only. Use a bare email address and full HTTPS links.
+contact:
+  Email: ""
+  GitHub: ""
+  LinkedIn: ""
+  X: ""
+newsletter:
+  signup: ""
+  unsubscribe: ""
+exclude: [README.md, Gemfile, Gemfile.lock, vendor, node_modules, .bundle, .github, .env]

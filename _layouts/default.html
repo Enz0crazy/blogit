@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  {% capture title %}{% if page.title %}{{ page.title | escape }} · {% endif %}{{ site.title }}{% if paginator.page > 1 %} · Page {{ paginator.page }}{% endif %}{% endcapture %}
+  {% assign description = page.description | default: site.description | escape %}
+  <title>{{ title }}</title>
+  <meta name="description" content="{{ description }}">
+  <link rel="canonical" href="{{ page.url | absolute_url | escape }}">
+  <meta property="og:url" content="{{ page.url | absolute_url | escape }}">
+  <meta property="og:title" content="{{ title }}">
+  <meta property="og:description" content="{{ description }}">
+  <meta property="og:site_name" content="blogit">
+  <meta property="og:type" content="{% if page.layout == 'post' %}article{% else %}website{% endif %}">
+  {% if page.image %}<meta property="og:image" content="{{ page.image | absolute_url | escape }}">{% endif %}
+  <meta name="twitter:card" content="{% if page.image %}summary_large_image{% else %}summary{% endif %}">
+  <script src="{{ '/assets/theme.js' | relative_url }}"></script>
+  <link rel="stylesheet" href="{{ '/assets/style.css' | relative_url }}">
+  {% if page.math %}<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-chtml.js"></script>{% endif %}
+</head>
+<body>
+  <a href="#main" class="skip">Skip to content</a>
+  <header>
+    <a class="brand" href="{{ '/' | relative_url }}">blogit</a>
+    <nav aria-label="Main">
+      {% assign names = 'Home,About Me,All Posts,Categories' | split: ',' %}
+      {% assign paths = '/,/about/,/archive/,/categories/' | split: ',' %}
+      {% for name in names %}
+        {% assign path = paths[forloop.index0] %}
+        <a href="{{ path | relative_url }}"{% if path == page.url or forloop.first and page.home %} aria-current="page"{% endif %}>{{ name }}</a>
+      {% endfor %}
+    </nav>
+    <button hidden id="theme" type="button" aria-label="Dark theme" aria-pressed="false">
+      <svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true">
+        <circle cx="10" cy="10" r="8" fill="none" stroke="currentColor" stroke-width="1.5"/>
+        <path d="M10 2a8 8 0 0 1 0 16Z" fill="currentColor"/>
+      </svg>
+    </button>
+  </header>
+  <main id="main">{{ content }}</main>
+  <footer>
+    {% for item in site.contact %}
+      {% if item[1] != empty %}
+        <a href="{% if item[0] == 'Email' %}mailto:{% endif %}{{ item[1] | escape }}">{{ item[0] }}</a>
+      {% else %}
+        <span>{{ item[0] }}</span>
+      {% endif %}
+    {% endfor %}
+    <a href="{{ '/subscribe/' | relative_url }}">Subscribe</a>
+  </footer>
+</body>
+</html>

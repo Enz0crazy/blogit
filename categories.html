@@ -1,0 +1,16 @@
+---
+layout: page
+title: Categories
+permalink: /categories/
+---
+{% include topics.html %}
+{% for tag in topics %}
+  <h2 id="tag-{{ tag | url_encode }}">#{{ tag | escape }}</h2>
+  <ul class="compact">
+    {% for post in site.tags[tag] %}
+      <li><a href="{{ post.url | relative_url }}">{{ post.title | escape }}</a></li>
+    {% else %}
+      <li>No posts yet.</li>
+    {% endfor %}
+  </ul>
+{% endfor %}
