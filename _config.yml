@@ -17,10 +17,10 @@ defaults:
 topics: [Personal, Research, Development]
 # Public values only. Use a bare email address and full HTTPS links.
 contact:
-  Email: ""
-  GitHub: ""
-  LinkedIn: ""
-  X: ""
+  Email: "vb.abijith01@gmail.com"
+  GitHub: "https://github.com/Enz0crazy"
+  LinkedIn: "https://www.linkedin.com/in/vb-abijith/"
+  X: "https://x.com/vb_abijith"
 newsletter:
   signup: ""
   unsubscribe: ""
