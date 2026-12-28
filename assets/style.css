@@ -160,6 +160,9 @@ footer > [aria-label] svg {
   width: 22px;
   height: 22px;
 }
+footer > a[aria-label]:is(:hover, :focus-visible) svg {
+  filter: drop-shadow(0 0 3px color-mix(in srgb, currentColor 30%, transparent));
+}
 footer > [aria-label="Email"] svg { width: 24px; height: 24px; }
 footer > [aria-label="GitHub"] svg { width: 20px; height: 20px; }
 footer > [aria-label="X"] svg { width: 19px; height: 19px; }
